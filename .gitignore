@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data files (Important: Do not commit real data!)
+*.xlsx
+*.xls
+*.csv
+
+# Streamlit
+.streamlit/
