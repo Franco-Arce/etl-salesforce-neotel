@@ -8,13 +8,15 @@ from datetime import datetime, timedelta, date
 # CONFIGURACIÓN Y DICCIONARIOS
 # ==========================================
 
-# DICCIONARIO DE PROGRAMAS
-# ACTUALIZAR AQUÍ: Agrega las equivalencias de nombres de programas.
-# Formato: "Nombre en Salesforce": "Nombre Normalizado para Neotel"
+# DICCIONARIO DE PROGRAMAS (Excepciones específicas)
+# Si el nombre está aquí, se usa este valor DIRECTAMENTE.
+# Si no, se aplica la regla general (Pos -> RUTA DE APRENDIZAJE).
 PROGRAM_MAPPING = {
-    "Pos ANALITICA DE DATOS": "Ruta de Aprendizaje Analítica de Datos",
-    "Pos INTELIGENCIA ARTIFICIAL": "Ruta de Aprendizaje IA",
-    # Agrega más aquí...
+    "POS ANALITICA DE DATOS": "RUTA DE APRENDIZAJE ANALÍTICA, TRANSFORMACIÓN DIGITAL E IA",
+    "POS ANALÍTICA DE DATOS": "RUTA DE APRENDIZAJE ANALÍTICA, TRANSFORMACIÓN DIGITAL E IA",
+    "POS ANALITICA": "RUTA DE APRENDIZAJE ANALÍTICA, TRANSFORMACIÓN DIGITAL E IA",
+    "POS ANALÍTICA": "RUTA DE APRENDIZAJE ANALÍTICA, TRANSFORMACIÓN DIGITAL E IA",
+    # Agrega más excepciones aquí si es necesario
 }
 
 # Columnas de Salida Requeridas
@@ -72,7 +74,11 @@ def normalize_program(program_name):
     
     name = str(program_name).strip().upper()
     
-    # Regla: Reemplazar 'POS' (o 'POS ') al inicio por 'RUTA DE APRENDIZAJE '
+    # 1. Chequear diccionario de excepciones
+    if name in PROGRAM_MAPPING:
+        return PROGRAM_MAPPING[name]
+    
+    # 2. Regla General: Reemplazar 'POS' (o 'POS ') al inicio por 'RUTA DE APRENDIZAJE '
     # Usamos regex para asegurar que sea al inicio y manejar espacios
     name = re.sub(r'^POS\s*', 'RUTA DE APRENDIZAJE ', name)
     
